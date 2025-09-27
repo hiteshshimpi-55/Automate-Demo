@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automate Demo Platform - Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .test-section h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #1565c0;
+        }
+        
+        button.secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        button.secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f9f9f9;
+        }
+        
+        .card h4 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .recording-hint {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .interaction-log {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 2px 0;
+            padding: 2px 5px;
+            background: white;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 Automate Demo Platform</h1>
+        <p>Test Page for Recording and Replay Functionality</p>
+    </div>
+    
+    <div class="recording-hint">
+        <strong>📝 Recording Instructions:</strong>
+        <ol>
+            <li>Click the Automate Demo extension icon in your browser toolbar</li>
+            <li>Click "Start Recording" to begin capturing interactions</li>
+            <li>Interact with the elements below (click, type, scroll, etc.)</li>
+            <li>Click "Stop Recording" when finished</li>
+            <li>Click "Play" to replay your demonstration</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h3>📝 Form Interactions</h3>
+        <p>Test form filling, validation, and submission:</p>
+        
+        <form id="test-form">
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="country">Country:</label>
+                <select id="country" name="country">
+                    <option value="">Select a country</option>
+                    <option value="us">United States</option>
+                    <option value="ca">Canada</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="au">Australia</option>
+                    <option value="de">Germany</option>
+                    <option value="fr">France</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter your message here..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    Subscribe to newsletter
+                </label>
+            </div>
+            
+            <button type="submit">Submit Form</button>
+            <button type="button" onclick="clearForm()">Clear Form</button>
+        </form>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔘 Button Interactions</h3>
+        <p>Test various button types and interactions:</p>
+        
+        <button onclick="showAlert('Primary button clicked!')">Primary Button</button>
+        <button class="secondary" onclick="showAlert('Secondary button clicked!')">Secondary Button</button>
+        <button onclick="toggleCard()">Toggle Card</button>
+        <button onclick="addLogEntry('Manual log entry added')">Add Log Entry</button>
+        <button onclick="scrollToSection('navigation')">Scroll to Navigation</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔗 Navigation & Links</h3>
+        <p>Test link clicks and navigation:</p>
+        
+        <a href="#top" onclick="showAlert('Internal link clicked!')">Internal Link</a> |
+        <a href="https://www.google.com" target="_blank" onclick="showAlert('External link clicked!')">External Link</a> |
+        <a href="javascript:void(0)" onclick="showAlert('JavaScript link clicked!')">JavaScript Link</a>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Dynamic Content</h3>
+        <p>Test interactions with dynamically generated content:</p>
+        
+        <button onclick="addCard()">Add Card</button>
+        <button onclick="removeLastCard()">Remove Last Card</button>
+        <button onclick="updateCardCount()">Update Count</button>
+        
+        <div id="card-container">
+            <div class="card">
+                <h4>Sample Card 1</h4>
+                <p>This is a sample card for testing dynamic content interactions.</p>
+                <button onclick="showAlert('Card button clicked!')">Card Button</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>⌨️ Keyboard Interactions</h3>
+        <p>Test keyboard shortcuts and key combinations:</p>
+        
+        <div class="form-group">
+            <label for="keyboard-test">Keyboard Test Field:</label>
+            <input type="text" id="keyboard-test" placeholder="Try typing, Ctrl+A, Ctrl+C, Ctrl+V, etc.">
+        </div>
+        
+        <div class="interaction-log" id="keyboard-log">
+            <div class="log-entry">Keyboard events will appear here...</div>
+        </div>
+    </div>
+    
+    <div class="test-section" id="navigation">
+        <h3>🧭 Scroll & Navigation</h3>
+        <p>Test scrolling and page navigation:</p>
+        
+        <button onclick="scrollToTop()">Scroll to Top</button>
+        <button onclick="scrollToBottom()">Scroll to Bottom</button>
+        <button onclick="scrollToSection('form')">Scroll to Form</button>
+        
+        <div style="height: 300px; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); margin: 20px 0; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <p>Scrollable content area - try scrolling up and down</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎯 Focus & Blur Events</h3>
+        <p>Test focus and blur interactions:</p>
+        
+        <input type="text" placeholder="Focus me" onfocus="addLogEntry('Input focused')" onblur="addLogEntry('Input blurred')">
+        <input type="text" placeholder="Focus me too" onfocus="addLogEntry('Second input focused')" onblur="addLogEntry('Second input blurred')">
+        <button onclick="focusFirstInput()">Focus First Input</button>
+        <button onclick="blurAllInputs()">Blur All Inputs</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>📱 Responsive Elements</h3>
+        <p>Test interactions with responsive and mobile-friendly elements:</p>
+        
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button onclick="showAlert('Small button')">Small</button>
+            <button onclick="showAlert('Medium button')" style="padding: 15px 30px;">Medium</button>
+            <button onclick="showAlert('Large button')" style="padding: 20px 40px; font-size: 16px;">Large</button>
+        </div>
+        
+        <div style="margin: 20px 0;">
+            <label>
+                <input type="radio" name="size" value="small" onchange="addLogEntry('Radio changed to small')">
+                Small
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" onchange="addLogEntry('Radio changed to medium')">
+                Medium
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" onchange="addLogEntry('Radio changed to large')">
+                Large
+            </label>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔍 Element Finding Test</h3>
+        <p>Test the extension's ability to find elements with various selectors:</p>
+        
+        <div id="unique-id" class="test-element">Element with unique ID</div>
+        <div class="test-element common-class">Element with common class</div>
+        <div data-testid="unique-test-id" class="test-element">Element with data-testid</div>
+        <div class="test-element" data-custom="custom-value">Element with custom attribute</div>
+        
+        <button onclick="highlightElements()">Highlight Test Elements</button>
+        <button onclick="clearHighlights()">Clear Highlights</button>
+    </div>
+    
+    <script>
+        let cardCount = 1;
+        let logEntries = 0;
+        
+        function showAlert(message) {
+            alert(message);
+            addLogEntry(message);
+        }
+        
+        function addLogEntry(message) {
+            logEntries++;
+            const log = document.getElementById('keyboard-log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `${logEntries}: ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function clearForm() {
+            document.getElementById('test-form').reset();
+            addLogEntry('Form cleared');
+        }
+        
+        function toggleCard() {
+            const card = document.querySelector('.card');
+            if (card) {
+                card.classList.toggle('hidden');
+                addLogEntry('Card toggled');
+            }
+        }
+        
+        function addCard() {
+            cardCount++;
+            const container = document.getElementById('card-container');
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <h4>Sample Card ${cardCount}</h4>
+                <p>This is dynamically added card number ${cardCount}.</p>
+                <button onclick="showAlert('Card ${cardCount} button clicked!')">Card Button</button>
+            `;
+            container.appendChild(card);
+            addLogEntry(`Card ${cardCount} added`);
+        }
+        
+        function removeLastCard() {
+            const container = document.getElementById('card-container');
+            const cards = container.querySelectorAll('.card');
+            if (cards.length > 1) {
+                cards[cards.length - 1].remove();
+                cardCount--;
+                addLogEntry(`Last card removed`);
+            }
+        }
+        
+        function updateCardCount() {
+            addLogEntry(`Total cards: ${document.querySelectorAll('.card').length}`);
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            addLogEntry('Scrolled to top');
+        }
+        
+        function scrollToBottom() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            addLogEntry('Scrolled to bottom');
+        }
+        
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId) || document.querySelector(`[id*="${sectionId}"]`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                addLogEntry(`Scrolled to ${sectionId} section`);
+            }
+        }
+        
+        function focusFirstInput() {
+            const firstInput = document.querySelector('input[type="text"]');
+            if (firstInput) {
+                firstInput.focus();
+                addLogEntry('First input focused programmatically');
+            }
+        }
+        
+        function blurAllInputs() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.blur());
+            addLogEntry('All inputs blurred');
+        }
+        
+        function highlightElements() {
+            const elements = document.querySelectorAll('.test-element');
+            elements.forEach(el => {
+                el.style.background = '#ffff99';
+                el.style.border = '2px solid #ff6b6b';
+            });
+            addLogEntry('Test elements highlighted');
+        }
+        
+        function clearHighlights() {
+            const elements = document.querySelectorAll('.test-element');
+            elements.forEach(el => {
+                el.style.background = '';
+                el.style.border = '';
+            });
+            addLogEntry('Highlights cleared');
+        }
+        
+        // Form submission handler
+        document.getElementById('test-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showAlert('Form submitted! (This is a test - no data was actually sent)');
+        });
+        
+        // Keyboard event logging
+        document.addEventListener('keydown', function(e) {
+            if (e.target.id === 'keyboard-test') {
+                addLogEntry(`Key pressed: ${e.key} (${e.code})`);
+            }
+        });
+        
+        // Initialize
+        addLogEntry('Test page loaded - ready for recording!');
+    </script>
+</body>
+</html>

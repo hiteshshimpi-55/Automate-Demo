@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Recording to Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1565c0;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Import Recording to Extension</h1>
+    
+    <div class="container">
+        <h3>Method 1: Import from File</h3>
+        <p>1. Click the "Import" button in the extension popup</p>
+        <p>2. Select your playback.json file</p>
+        <p>3. The recording will be imported and available for playback</p>
+    </div>
+    
+    <div class="container">
+        <h3>Method 2: Direct Import (if extension is loaded)</h3>
+        <p>If you have the extension loaded, you can run this script in the browser console:</p>
+        <textarea id="script" readonly>
+// Copy and paste this into the browser console
+async function importRecording() {
+  const recordingData = {
+    "metadata": {
+      "recordingId": "1759002059484",
+      "url": "http://127.0.0.1:5500/test.html",
+      "title": "Automate Demo Platform - Test Page",
+      "timestamp": "2025-09-27T19:40:59.484Z",
+      "duration": 18977,
+      "version": "1.0"
+    },
+    "interactions": [
+      // Your full interactions array would go here
+      // (truncated for brevity - copy the full array from playback.json)
+    ]
+  };
+
+  try {
+    const result = await chrome.storage.local.get(['recordings']);
+    const recordings = result.recordings || [];
+    
+    const recordingEntry = {
+      id: Date.now().toString(),
+      title: recordingData.metadata.title,
+      url: recordingData.metadata.url,
+      timestamp: recordingData.metadata.timestamp,
+      duration: recordingData.metadata.duration,
+      interactionCount: recordingData.interactions.length,
+      data: recordingData,
+      created: Date.now(),
+      imported: true
+    };
+    
+    recordings.unshift(recordingEntry);
+    await chrome.storage.local.set({ recordings });
+    
+    console.log('Recording imported successfully!', recordingEntry);
+    alert('Recording imported successfully!');
+  } catch (error) {
+    console.error('Failed to import recording:', error);
+    alert('Failed to import recording: ' + error.message);
+  }
+}
+
+importRecording();
+        </textarea>
+        <button onclick="copyScript()">Copy Script</button>
+    </div>
+    
+    <div class="container">
+        <h3>Method 3: Manual Storage Edit</h3>
+        <p>1. Open Chrome DevTools (F12)</p>
+        <p>2. Go to Application tab → Storage → Local Storage</p>
+        <p>3. Find your extension's storage</p>
+        <p>4. Edit the 'recordings' key to add your recording</p>
+    </div>
+
+    <script>
+        function copyScript() {
+            const script = document.getElementById('script');
+            script.select();
+            document.execCommand('copy');
+            alert('Script copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

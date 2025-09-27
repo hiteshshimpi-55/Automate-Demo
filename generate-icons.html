@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>Icon Generator</h1>
+    <p>Right-click on each icon below and save as PNG:</p>
+    
+    <div style="margin: 20px;">
+        <h3>16x16</h3>
+        <svg width="16" height="16" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="60" fill="#1976d2" stroke="#1565c0" stroke-width="4"/>
+            <path d="M45 35 L45 93 L85 64 Z" fill="white"/>
+            <circle cx="90" cy="38" r="8" fill="#d32f2f"/>
+            <circle cx="90" cy="38" r="4" fill="white"/>
+            <path d="M20 80 Q30 70 40 80 T60 80" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 90 Q30 80 40 90 T60 90" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 100 Q30 90 40 100 T60 100" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+    
+    <div style="margin: 20px;">
+        <h3>48x48</h3>
+        <svg width="48" height="48" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="60" fill="#1976d2" stroke="#1565c0" stroke-width="4"/>
+            <path d="M45 35 L45 93 L85 64 Z" fill="white"/>
+            <circle cx="90" cy="38" r="8" fill="#d32f2f"/>
+            <circle cx="90" cy="38" r="4" fill="white"/>
+            <path d="M20 80 Q30 70 40 80 T60 80" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 90 Q30 80 40 90 T60 90" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 100 Q30 90 40 100 T60 100" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+    
+    <div style="margin: 20px;">
+        <h3>128x128</h3>
+        <svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="60" fill="#1976d2" stroke="#1565c0" stroke-width="4"/>
+            <path d="M45 35 L45 93 L85 64 Z" fill="white"/>
+            <circle cx="90" cy="38" r="8" fill="#d32f2f"/>
+            <circle cx="90" cy="38" r="4" fill="white"/>
+            <path d="M20 80 Q30 70 40 80 T60 80" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 90 Q30 80 40 90 T60 90" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M20 100 Q30 90 40 100 T60 100" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+    
+    <script>
+        // Create canvas and convert SVG to PNG
+        function svgToPng(svgElement, size, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const img = new Image();
+            const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+            
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+                const pngData = canvas.toDataURL('image/png');
+                
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = pngData;
+                link.click();
+                
+                URL.revokeObjectURL(url);
+            };
+            
+            img.src = url;
+        }
+        
+        // Auto-generate PNG files
+        window.onload = function() {
+            setTimeout(() => {
+                const svgs = document.querySelectorAll('svg');
+                svgToPng(svgs[0], 16, 'icon16.png');
+                setTimeout(() => svgToPng(svgs[1], 48, 'icon48.png'), 500);
+                setTimeout(() => svgToPng(svgs[2], 128, 'icon128.png'), 1000);
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
